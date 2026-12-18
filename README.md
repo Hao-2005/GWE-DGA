@@ -1,21 +1,25 @@
-# LLMDGA
+# GWE-DGA
 
-## Predicting Drug-Gene Associations via Large Language Model and Representation Weight Encode
+## Predicting Drug-Gene Associations via Pretrained Language Model and Genomic Representation Weight Encode
 
-This repository provides the official implementation of LLMDGA, including:
+This repository provides the official implementation of GWE-DGA, including:
 
 - Training and testing datasets (including the full dataset, 5-fold cross-validation datasets, and an independent test set)
-- Training and inference code for AlignNet
+- Training and inference code for GWE-DGA
 - Weights of the LLM pre-trained models used in the model (Genomic Pre-trained Network and ChemBerta)
 
 ## Table of Contents
 
-- [Overview of LLMDGA](#overview-of-llmdga)
+- [Overview of GWE-DGA](#overview-of-gwe-dga)
 - [Installation](#installation)
+- [Dataset Preparation](#dataset-preparation)
+- [Weights of Pre-trained LLM Models](#weights-of-pre-trained-llm-models)
+- [Training & Inference](#training--inference)
+- [Acknowledgements](#acknowledgements)
 
-## Overview of LLMDGA
+## Overview of GWE-DGA
 
-LLMDGA is a framework which integrates LLM-driven pre-trained models for gene and drug feature modeling. It consists of three steps for predicting drug-gene associations. 
+GWE-DGA is a framework which integrates LLM-driven pre-trained models for gene and drug feature modeling. It consists of three steps for predicting drug-gene associations. 
 
 - **Data Preprocessing:** The whole-genome sequence is divided into fixed-length subsequence windows, and the drug SMILES strings are tokenized into multiple substructures. 
 - **Learning Embeddings via LLM-based Pre-trained Models:** Contextual embeddings for both the genome and the drug are learned using GPN and ChemBERTa, respectively. The final gene features are obtained by performing a representation weight encode of the subsequence embeddings. 
@@ -23,15 +27,15 @@ LLMDGA is a framework which integrates LLM-driven pre-trained models for gene an
 
 ![alt text](model.png)
 
-> Flowchart of the LLMDGA Framework: (A) Data Preprocessing: The whole-genome sequence is divided into fixed-length, consecutive subsequences, and the drug SMILES strings are tokenized into multiple substructures. (B) DNA Representation Weight Encoder: Each subsequence is input into the pre-trained GPN model. The resulting contextual embeddings are aggregated through weighted averaging to generate the DNA Expression Features for the entire genome. (C) Drug Encoder: The tokenized drug SMILES strings are encoded by ChemBERTa to obtain the Drug Expression Features. (D) Prediction Module: The learned embeddings for genes and drugs are passed to a multilayer perceptron (MLP) regressor to predict binding affinity. (E) Genomic Pre-trained Network: The GPN model combines CNNs and self-supervised masked language modeling for pre-training on DNA sequences. (F) ChemBERTa Module: ChemBERTa uses Transformer architecture and self-supervised pre-training to learn transferable chemical molecular representations.
+> Flowchart of the GWE-DGA Framework: (A) Data Preprocessing: The whole-genome sequence is divided into fixed-length, consecutive subsequences, and the drug SMILES strings are tokenized into multiple substructures. (B) Genomic Weight Encoder: Each subsequence is input into the pre-trained GPN model. The resulting contextual embeddings are aggregated through weighted averaging to generate the DNA Expression Features for the entire genome. (C) Drug Encoder: The tokenized drug SMILES strings are encoded by ChemBERTa to obtain the Drug Expression Features. (D) Prediction Module: The learned embeddings for genes and drugs are passed to a multilayer perceptron (MLP) regressor to predict binding affinity. (E) Genomic Pre-trained Network: The GPN model combines CNNs and self-supervised masked language modeling for pre-training on DNA sequences. (F) ChemBERTa Module: ChemBERTa uses Transformer architecture and self-supervised pre-training to learn transferable chemical molecular representations.
 
 ## Installation
 
 Create and activate the conda environment:
 
 ```bash
-conda env create -f LLMDGA.yaml
-conda activate LLMDGA
+conda env create -f GWE-DGA.yaml
+conda activate GWE-DGA
 ```
 
 ## Dataset Preparation
@@ -45,7 +49,7 @@ The complete dataset is available in the `data` folder, including:
 
 ## Weights of Pre-trained LLM Models
 
-The pre-trained LLM models used by LLMDGA—Genomic Pre-trained Network (GPN) and ChemBERTa—are provided in the `LLM` folder.
+The pre-trained LLM models used by GWE-DGA—Genomic Pre-trained Network (GPN) and ChemBERTa—are provided in the `LLM` folder.
 
 To use GPN and ChemBerta and load pre-trained weights
 
@@ -75,7 +79,7 @@ git clone https://github.com/songlab-cal/gpn
 
 ## Training & Inference
 
-To train the LLMDGA model:
+To train the GWE-DGA model:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 nohup python -u main.py --save_model True > log/train.log 2>&1 &
